@@ -1,14 +1,35 @@
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
 *.egg-info/
+.installed.cfg
+*.egg
+dist/
+build/
+develop-eggs/
+eggs/
+sdist/
+wheels/
+.Python
+
+# Testing & Linters
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .hypothesis/
 .coverage
 htmlcov/
-dist/
-build/
-mutants/
-.mutmut-cache
+
+# Rust
+target/
 rust/target/
+
+# Environment & IDE
+.env
+.venv/
+venv/
+.DS_Store
+.vscode/
+.idea/
