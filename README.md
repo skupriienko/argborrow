@@ -1,6 +1,6 @@
 # argborrow
 
-[![CI](https://github.com/skupriienko/argborrow/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/argborrow/actions/workflows/ci.yml)
+![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/argborrow/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/argborrow/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
 ![Safe Rust](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
