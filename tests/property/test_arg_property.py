@@ -4,7 +4,7 @@ from __future__ import annotations
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from arg_borrow_compiler import (
+from argborrow import (
     check_precedent_aliasing,
     compile_argument_dag,
     evaluate_veto_invariants,

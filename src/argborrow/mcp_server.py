@@ -1,4 +1,4 @@
-"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for arg-borrow-compiler."""
+"""Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for argborrow."""
 from __future__ import annotations
 
 import json
@@ -15,8 +15,8 @@ from .compiler import (
 )
 from .rust_core import benchmark_backends, ping_raw
 
-SERVER_NAME = "arg-borrow-compiler-mcp"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "argborrow-mcp"
+SERVER_VERSION = "1.0.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 

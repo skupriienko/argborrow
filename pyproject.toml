@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "arg-borrow-compiler"
-version = "1.0.0"
-description = "Zero-dependency formal argument and ADR borrow-checker DAG compiler, precedent aliasing detector, and deterministic veto invariant evaluator with Pure Safe Rust core, CLI, and MCP server."
+name = "argborrow"
+version = "1.0.1"
+description = "Stop shipping ADRs with hidden premise contradictions, expired evidence, or conflicting mutable assumptions — compile argument DAGs with Rust-style borrow & lifetime checks."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,14 +40,16 @@ dev = [
 ]
 
 [project.scripts]
-arg-borrow-compiler = "arg_borrow_compiler.cli:main"
-arg-borrow-compiler-mcp = "arg_borrow_compiler.mcp_server:main"
+argborrow = "argborrow.cli:main"
+argborrow-mcp = "argborrow.mcp_server:main"
+arg-borrow-compiler = "argborrow.cli:main"
+arg-borrow-compiler-mcp = "argborrow.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-arg_borrow_compiler = ["py.typed"]
+argborrow = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +69,6 @@ ignore_missing_imports = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/arg-borrow-compiler"
+Repository = "https://github.com/skupriienko/argborrow"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/arg-borrow-compiler/issues"
+Issues = "https://github.com/skupriienko/argborrow/issues"

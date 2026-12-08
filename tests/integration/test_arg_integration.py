@@ -6,8 +6,8 @@ import json
 import re
 from pathlib import Path
 
-from arg_borrow_compiler.cli import main as cli_main
-from arg_borrow_compiler.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
+from argborrow.cli import main as cli_main
+from argborrow.mcp_server import PROTOCOL_VERSION, TOOLS, run_stdio_server
 
 
 def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:

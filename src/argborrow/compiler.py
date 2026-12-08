@@ -113,5 +113,5 @@ def run_doctor() -> dict[str, Any]:
         "rust_available": rust_avail,
         "forbid_unsafe": bool(ping_info.get("forbid_unsafe", True)),
         "parity_ok": parity_ok,
-        "version": str(ping_info.get("version", "1.0.0")),
+        "version": str(ping_info.get("version", "1.0.1")),
     }

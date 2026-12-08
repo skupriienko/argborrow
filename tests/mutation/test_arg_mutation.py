@@ -1,7 +1,7 @@
 """Mutation-sensitivity tests ensuring semantic perturbations are caught."""
 from __future__ import annotations
 
-from arg_borrow_compiler import (
+from argborrow import (
     check_precedent_aliasing,
     compile_argument_dag,
     evaluate_veto_invariants,

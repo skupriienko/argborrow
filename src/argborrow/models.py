@@ -1,4 +1,4 @@
-"""Typed data models for arg-borrow-compiler."""
+"""Typed data models for argborrow."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

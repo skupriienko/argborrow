@@ -1,7 +1,7 @@
-"""Unit tests for arg-borrow-compiler."""
+"""Unit tests for argborrow."""
 from __future__ import annotations
 
-from arg_borrow_compiler import (
+from argborrow import (
     ArgumentNode,
     InferenceEdge,
     LedgerRecord,

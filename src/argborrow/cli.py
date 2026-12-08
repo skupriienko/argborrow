@@ -1,4 +1,4 @@
-"""Command-line interface for arg-borrow-compiler (9 subcommands)."""
+"""Command-line interface for argborrow (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -27,7 +27,7 @@ def _emit(data: Any) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="arg-borrow-compiler",
+        prog="argborrow",
         description="Formal argument/ADR borrow-checker DAG compiler, precedent aliasing detector, and veto invariant evaluator.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

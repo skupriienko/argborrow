@@ -1,4 +1,4 @@
-"""arg-borrow-compiler: Formal argument/ADR borrow-checker DAG compiler & veto engine."""
+"""argborrow: Formal argument/ADR borrow-checker DAG compiler & veto engine."""
 from __future__ import annotations
 
 from .compiler import (
@@ -22,7 +22,7 @@ from .rust_core import (
     using_rust_backend,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "ArgumentNode",

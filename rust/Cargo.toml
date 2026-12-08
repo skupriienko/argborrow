@@ -1,6 +1,6 @@
 [package]
 name = "arg_borrow_core"
-version = "1.0.0"
+version = "1.0.1"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure Safe Rust core for argument/ADR borrow-checker DAG compilation, precedent aliasing detection, and veto invariant evaluation."
