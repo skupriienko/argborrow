@@ -22,7 +22,7 @@ from .rust_core import (
     using_rust_backend,
 )
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "ArgumentNode",

@@ -16,7 +16,7 @@ from .compiler import (
 from .rust_core import benchmark_backends, ping_raw
 
 SERVER_NAME = "argborrow-mcp"
-SERVER_VERSION = "1.0.1"
+SERVER_VERSION = "1.0.2"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 
