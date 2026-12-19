@@ -1,4 +1,5 @@
 """Leak-free line-delimited JSON stdio client for Pure Safe Rust ``arg-borrow-worker --worker``."""
+
 from __future__ import annotations
 
 import atexit
@@ -121,7 +122,9 @@ class _RustWorkerClient:
     def call(self, op: str, payload: dict[str, Any]) -> dict[str, Any] | None:
         if is_rust_disabled():
             return None
-        line_in = json.dumps({"op": op, "payload": payload}, separators=(",", ":"), ensure_ascii=False)
+        line_in = json.dumps(
+            {"op": op, "payload": payload}, separators=(",", ":"), ensure_ascii=False
+        )
         with self._lock:
             proc = self._ensure_proc()
             if proc is None or proc.stdin is None or proc.stdout is None:

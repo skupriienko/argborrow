@@ -1,4 +1,5 @@
 """Pure-Python fallback implementation with exact Rust parity for argborrow."""
+
 from __future__ import annotations
 
 import math
@@ -119,11 +120,25 @@ def compile_argument_dag(
             if ep < src["start_epoch"]:
                 end_sentinel = src["end_epoch"] if src["end_epoch"] is not None else (1 << 62)
                 expired_items.append(
-                    (frm, f"{frm}->{to}", "borrowed_before_start_epoch", src["start_epoch"], end_sentinel, ep)
+                    (
+                        frm,
+                        f"{frm}->{to}",
+                        "borrowed_before_start_epoch",
+                        src["start_epoch"],
+                        end_sentinel,
+                        ep,
+                    )
                 )
             if src["end_epoch"] is not None and ep > src["end_epoch"]:
                 expired_items.append(
-                    (frm, f"{frm}->{to}", "expired_evidence_lifetime", src["start_epoch"], src["end_epoch"], ep)
+                    (
+                        frm,
+                        f"{frm}->{to}",
+                        "expired_evidence_lifetime",
+                        src["start_epoch"],
+                        src["end_epoch"],
+                        ep,
+                    )
                 )
             edges_by_from.setdefault(frm, []).append(edge)
             if borrow == "mut":
@@ -152,7 +167,14 @@ def compile_argument_dag(
             end_ep = node["end_epoch"]
             if end_ep is not None and cur_epoch > end_ep:
                 expired_items.append(
-                    (nid, "", "stale_premise_at_current_epoch", node["start_epoch"], end_ep, cur_epoch)
+                    (
+                        nid,
+                        "",
+                        "stale_premise_at_current_epoch",
+                        node["start_epoch"],
+                        end_ep,
+                        cur_epoch,
+                    )
                 )
 
     borrow_conflicts_vec: list[tuple[str, int, int, int]] = []
@@ -209,14 +231,10 @@ def compile_argument_dag(
             dfs_cycles(nid)
 
     dangling_items.sort()
-    expired_items.sort(
-        key=lambda x: (x[0], 0 if x[1] == "" else 1, x[1], x[2], x[3], x[4], x[5])
-    )
+    expired_items.sort(key=lambda x: (x[0], 0 if x[1] == "" else 1, x[1], x[2], x[3], x[4], x[5]))
     borrow_conflicts_vec.sort()
 
-    dangling_json = [
-        {"from": f, "to": t, "reason": r} for (f, t, r) in dangling_items
-    ]
+    dangling_json = [{"from": f, "to": t, "reason": r} for (f, t, r) in dangling_items]
     expired_json = [
         {
             "node": n,
@@ -322,7 +340,14 @@ def check_precedent_aliasing(
                     )
                 if p1["decision"] != p2["decision"]:
                     contradictions.append(
-                        (p1["id"], p2["id"], p1["resource"], p1["decision"], p2["decision"], "batch")
+                        (
+                            p1["id"],
+                            p2["id"],
+                            p1["resource"],
+                            p1["decision"],
+                            p2["decision"],
+                            "batch",
+                        )
                     )
 
     aliasing.sort()

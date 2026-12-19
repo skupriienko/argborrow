@@ -1,4 +1,5 @@
 """Command-line interface for argborrow (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -37,7 +38,9 @@ def main(argv: list[str] | None = None) -> int:
     p_dag.add_argument("--current-epoch", type=int, default=None)
     p_dag.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
-    p_alias = sub.add_parser("check-aliasing", help="Check precedent aliasing against ADR ledger JSON")
+    p_alias = sub.add_parser(
+        "check-aliasing", help="Check precedent aliasing against ADR ledger JSON"
+    )
     p_alias.add_argument("input_json", type=Path)
     p_alias.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
@@ -45,7 +48,9 @@ def main(argv: list[str] | None = None) -> int:
     p_veto.add_argument("input_json", type=Path)
     p_veto.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
-    p_bundle = sub.add_parser("audit-bundle", help="Run full DAG, aliasing, and veto audit on a bundle JSON")
+    p_bundle = sub.add_parser(
+        "audit-bundle", help="Run full DAG, aliasing, and veto audit on a bundle JSON"
+    )
     p_bundle.add_argument("input_json", type=Path)
     p_bundle.add_argument("--backend", choices=("auto", "rust", "python"), default="auto")
 
@@ -66,7 +71,11 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "compile-dag":
         payload = _read_json_input(args.input_json)
-        epoch = args.current_epoch if args.current_epoch is not None else int(payload.get("current_epoch", 0))
+        epoch = (
+            args.current_epoch
+            if args.current_epoch is not None
+            else int(payload.get("current_epoch", 0))
+        )
         _emit(
             compile_argument_dag(
                 payload.get("nodes", []),

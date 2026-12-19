@@ -1,4 +1,5 @@
 """High-level argument/ADR borrow-checking, precedent aliasing, and veto invariant API."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

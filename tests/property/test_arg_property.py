@@ -1,4 +1,5 @@
 """Property-based tests (Hypothesis) verifying Rust/Python parity and invariants."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
@@ -57,10 +58,7 @@ def test_property_dag_rust_python_parity(
         }
         for nid, kind, start_ep, end_ep, owned, moved in node_specs
     ]
-    edges = [
-        {"from": f, "to": t, "borrow": b, "epoch": ep}
-        for f, t, b, ep in edge_specs
-    ]
+    edges = [{"from": f, "to": t, "borrow": b, "epoch": ep} for f, t, b, ep in edge_specs]
     r_res = compile_argument_dag(nodes, edges, current_epoch=current_epoch, backend="rust")
     p_res = compile_argument_dag(nodes, edges, current_epoch=current_epoch, backend="python")
     assert r_res == p_res
@@ -112,7 +110,9 @@ def test_property_aliasing_rust_python_parity(
 @settings(max_examples=30, deadline=None)
 def test_property_veto_rust_python_parity(blast: int, limit: int) -> None:
     proposal = {"id": "prop-1", "blast_radius": blast}
-    invariants = [{"id": "v1", "field": "blast_radius", "op": "lte", "value": limit, "severity": "veto"}]
+    invariants = [
+        {"id": "v1", "field": "blast_radius", "op": "lte", "value": limit, "severity": "veto"}
+    ]
     r_res = evaluate_veto_invariants(proposal, invariants, backend="rust")
     p_res = evaluate_veto_invariants(proposal, invariants, backend="python")
     assert r_res == p_res

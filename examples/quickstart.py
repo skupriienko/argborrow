@@ -1,4 +1,5 @@
 """Runnable quickstart for argborrow: catch ADR borrow conflicts and expired evidence."""
+
 from __future__ import annotations
 
 import json
@@ -51,7 +52,12 @@ def main() -> None:
         "ledger": [
             {"id": "adr-17", "resource": "billing-db", "decision": "single-writer", "mode": "mut"}
         ],
-        "proposal": {"id": "adr-42", "resource": "billing-db", "decision": "split-shards", "mode": "mut"},
+        "proposal": {
+            "id": "adr-42",
+            "resource": "billing-db",
+            "decision": "split-shards",
+            "mode": "mut",
+        },
         "invariants": [{"id": "inv-1", "field": "resource", "forbidden": "root-ca"}],
     }
     audit = audit_decision_bundle(bundle)

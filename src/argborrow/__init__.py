@@ -1,4 +1,5 @@
 """argborrow: Formal argument/ADR borrow-checker DAG compiler & veto engine."""
+
 from __future__ import annotations
 
 from .compiler import (

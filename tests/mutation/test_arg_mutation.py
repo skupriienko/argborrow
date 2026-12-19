@@ -1,4 +1,5 @@
 """Mutation-sensitivity tests ensuring semantic perturbations are caught."""
+
 from __future__ import annotations
 
 from argborrow import (
@@ -35,7 +36,15 @@ def test_mutation_dag_clean_to_mutated_fails() -> None:
 
 
 def test_mutation_aliasing_mode_and_decision() -> None:
-    ledger = [{"id": "adr-1", "resource": "api.v2", "mode": "shared", "decision": "rest", "status": "accepted"}]
+    ledger = [
+        {
+            "id": "adr-1",
+            "resource": "api.v2",
+            "mode": "shared",
+            "decision": "rest",
+            "status": "accepted",
+        }
+    ]
     clean = [{"id": "adr-2", "resource": "api.v2", "mode": "shared", "decision": "rest"}]
     assert check_precedent_aliasing(clean, ledger)["ok"] is True
 

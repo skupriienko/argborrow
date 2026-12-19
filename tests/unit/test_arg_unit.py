@@ -1,4 +1,5 @@
 """Unit tests for argborrow."""
+
 from __future__ import annotations
 
 from argborrow import (
@@ -70,7 +71,9 @@ def test_dag_borrow_checker_errors_parity() -> None:
 
 def test_precedent_aliasing_and_supersedes_parity() -> None:
     proposals = [
-        PrecedentProposal(id="adr-10", resource="db.primary", decision="postgres", mode="mut").to_dict(),
+        PrecedentProposal(
+            id="adr-10", resource="db.primary", decision="postgres", mode="mut"
+        ).to_dict(),
         PrecedentProposal(
             id="adr-11",
             resource="cache.tier",
@@ -81,7 +84,9 @@ def test_precedent_aliasing_and_supersedes_parity() -> None:
     ]
     ledger = [
         LedgerRecord(id="adr-1", resource="db.primary", decision="sqlite", mode="shared").to_dict(),
-        LedgerRecord(id="adr-2", resource="cache.tier", decision="memcached", mode="shared").to_dict(),
+        LedgerRecord(
+            id="adr-2", resource="cache.tier", decision="memcached", mode="shared"
+        ).to_dict(),
     ]
     r_res = check_precedent_aliasing(proposals, ledger, backend="rust")
     p_res = check_precedent_aliasing(proposals, ledger, backend="python")
@@ -131,4 +136,6 @@ def test_veto_invariants_and_bundle_parity() -> None:
         "proposal": proposal,
         "invariants": invariants,
     }
-    assert audit_decision_bundle(bundle, backend="rust") == audit_decision_bundle(bundle, backend="python")
+    assert audit_decision_bundle(bundle, backend="rust") == audit_decision_bundle(
+        bundle, backend="python"
+    )

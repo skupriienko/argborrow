@@ -1,4 +1,5 @@
 """Integration tests for 9-command CLI, 8-tool MCP server, 0-Cyrillic, and no-shell-eq."""
+
 from __future__ import annotations
 
 import io
@@ -39,8 +40,16 @@ def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:
     veto_file.write_text(
         json.dumps(
             {
-                "proposal": {"id": "p1", "resource": "db", "decision": "pg", "mode": "shared", "owner": "core"},
-                "invariants": [{"id": "v1", "field": "owner", "op": "required", "severity": "veto"}],
+                "proposal": {
+                    "id": "p1",
+                    "resource": "db",
+                    "decision": "pg",
+                    "mode": "shared",
+                    "owner": "core",
+                },
+                "invariants": [
+                    {"id": "v1", "field": "owner", "op": "required", "severity": "veto"}
+                ],
             }
         ),
         encoding="utf-8",
@@ -55,7 +64,9 @@ def test_cli_commands_and_mcp_roundtrip(tmp_path: Path) -> None:
                 "proposals": [{"id": "p1", "resource": "db", "mode": "shared", "decision": "pg"}],
                 "ledger": [],
                 "proposal": {"id": "p1", "owner": "core"},
-                "invariants": [{"id": "v1", "field": "owner", "op": "required", "severity": "veto"}],
+                "invariants": [
+                    {"id": "v1", "field": "owner", "op": "required", "severity": "veto"}
+                ],
             }
         ),
         encoding="utf-8",

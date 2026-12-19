@@ -1,4 +1,5 @@
 """Fuzz-style adversarial input tests for Rust/Python parity and robustness."""
+
 from __future__ import annotations
 
 import io
@@ -41,9 +42,9 @@ def test_fuzz_random_dags_and_aliasing() -> None:
             for _ in range(rng.randint(0, 10))
         ]
         ep = rng.randint(0, 10)
-        assert compile_argument_dag(nodes, edges, current_epoch=ep, backend="rust") == compile_argument_dag(
-            nodes, edges, current_epoch=ep, backend="python"
-        )
+        assert compile_argument_dag(
+            nodes, edges, current_epoch=ep, backend="rust"
+        ) == compile_argument_dag(nodes, edges, current_epoch=ep, backend="python")
 
     for _ in range(30):
         props = [

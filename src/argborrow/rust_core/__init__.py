@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -95,7 +96,9 @@ def benchmark_backends(iterations: int = 200) -> dict[str, Any]:
         {"from": "ax1", "to": "p1", "borrow": "shared", "epoch": 5},
         {"from": "p1", "to": "c1", "borrow": "shared", "epoch": 5},
     ]
-    proposals = [{"id": "adr-2", "resource": "db.primary", "mode": "shared", "decision": "postgres"}]
+    proposals = [
+        {"id": "adr-2", "resource": "db.primary", "mode": "shared", "decision": "postgres"}
+    ]
     ledger = [{"id": "adr-1", "resource": "db.primary", "mode": "shared", "decision": "postgres"}]
     proposal = {"id": "adr-2", "rollback_plan": "revert_migration", "blast_radius": 2}
     invariants = [{"id": "v1", "field": "rollback_plan", "op": "required", "severity": "veto"}]
