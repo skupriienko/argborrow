@@ -24,9 +24,6 @@ cargo build --release --manifest-path rust/Cargo.toml
 
 ## Quickstart
 
-See below for `argborrow` details and runnable verification examples.
-
-
 ### CLI Quickstart
 
 ```bash
