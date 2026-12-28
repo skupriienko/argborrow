@@ -10,8 +10,7 @@
 
 > Stop shipping ADRs with hidden premise contradictions, expired evidence, or conflicting mutable assumptions — compile argument DAGs with Rust-style borrow & lifetime checks.
 
-## Why It Exists
-
+## The Problem
 Architecture Decision Records (ADRs) and design proposals routinely rot in three ways: a single benchmark is cited as exclusive justification for two mutually incompatible plans, stale load-test evidence from two quarters ago is treated as still valid, or a new ADR silently mutates an invariant that an older ADR locked down. `argborrow` models claims, premises, and evidence as a typed DAG and rejects use-after-move, double-move, mutable aliasing, and expired lifetimes before review.
 
 ## Installation
@@ -23,7 +22,12 @@ pip install "git+https://github.com/skupriienko/argborrow.git"
 cargo build --release --manifest-path rust/Cargo.toml
 ```
 
-## CLI Quickstart
+## Quickstart
+
+See below for `argborrow` details and runnable verification examples.
+
+
+### CLI Quickstart
 
 ```bash
 argborrow doctor
@@ -66,6 +70,15 @@ Add `argborrow-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP 
   - `evaluate_veto_invariants` & `audit_decision_bundle` — Enforces deterministic hard policy veto gates on ADR bundles.
 - **`rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust worker (`arg-borrow-worker`) with pure-Python fallback parity.
 - **`cli.py` & `mcp_server.py`**: 9 CLI subcommands (`compile-dag`, `check-aliasing`, `eval-veto`, `audit-bundle`, `validate-proposal`, `doctor`, `ping`, `benchmark`, `mcp`) and 8 MCP tools.
+- See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and [`docs/COMPETITIVE_RESEARCH.md`](docs/COMPETITIVE_RESEARCH.md).
+
+## Competitive Comparison Matrix
+
+| Capability | `argborrow` | Manual ADR Reviews | LLM Judges |
+| :--- | :---: | :---: | :---: |
+| Rust-style borrow & lifetime checks on DAGs | Yes | No | Non-deterministic |
+| Expired evidence & mutable aliasing detection | Yes | Manual | Unreliable |
+| Zero-dep Python + Safe Rust worker | Yes | N/A | No (API/GPU) |
 
 ## When NOT to Use
 
